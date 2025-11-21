@@ -65,7 +65,11 @@ export default function TransactionsPage() {
 
   const processDeposit = () => {
     let depositAmount = +inputAmount.current.value;
-    if(depositAmount <= 0){
+    if((isNaN(depositAmount))){
+      alert('You cannot use any string in transactions,please deal with numbers!')
+    }
+
+    else if(depositAmount <= 0){
       alert('Please enter amount greater than 0!')
       inputAmount.current.value ='';
     }
@@ -91,11 +95,14 @@ export default function TransactionsPage() {
 
   const processWithdraw = () => {
    let withdrawAmount = +inputAmount.current.value;
-   if(withdrawAmount <= 0 || inputAmount.current.value == ''){
+   if((isNaN(withdrawAmount))){
+      alert('You cannot use any string in transactions,please deal with numbers!')
+    }
+   else if(withdrawAmount <= 0 || inputAmount.current.value == ''){
       alert('Please enter amount greater than 0!')
       inputAmount.current.value ='';
    }
-   if(withdrawAmount <= balance && withdrawAmount > 0){
+   else if(withdrawAmount <= balance && withdrawAmount > 0){
     let newBalance = balance - withdrawAmount;
     let dateNow = moment();
     let dateFormat = dateNow.format('YYYY-MM-DD');

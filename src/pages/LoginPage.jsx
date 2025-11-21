@@ -44,8 +44,11 @@ export default function LoginPage() {
         }
     }
 
-    const test = Yup.object({
-        userEmail: Yup.string().required('لازم تكتب ايميل هنا').email(),
+    const test = Yup.object().shape({
+        userEmail: Yup.string().required('لازم تكتب ايميل هنا').email().matches(
+      /@(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$/, // Regex to validate the domain part
+      'اكتب Domain صح ياحماده' // Error message if the regex fails
+    ),
         userPassword: Yup.string().required('لازم تكتب باسورد هنا').min(4),
         rememberMeIndex: Yup.boolean().required('You have to check the box')
     })
