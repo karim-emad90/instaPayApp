@@ -147,10 +147,21 @@ export default function TransactionsPage() {
   // }
 
   const handleLogin = ()=> {
+    
+    toggleLoginButton(!logginButton);
+    if(logginButton){
+         setHasLogged(false);
+       showBalanceIndex(false);
+       setUserInfo({userName:'User, Welcome back!'});
+       toggleLoginButton(false);
+       showBalanceButton(false);
+       showClearButton(false);
+    }else{
+      navigate('/login');
+    }
+    console.log(localStorage.getItem('hasLogged'));
+    
 
-    navigate('/login');
-    localStorage.setItem('hasLogged',''),
-    sessionStorage.setItem('hasLogged','')
   }
   return (
     <div className="w-full h-dvh bg-gray-900 flex px-20 pt-10 flex-col gap-3 rounded-xl overflow-y-auto max-h-dvh">
